@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "fixture_data": "synthetic_only",
+  "wire_json": "UTF-8 compact Python json.dumps with ensure_ascii=True; use plain_json verbatim",
+  "crypto_vectors": [
+    {
+      "name": "fitness_ascii",
+      "method": "POST",
+      "ssecurity_b64": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+      "nonce_b64": "AAECAwQFBgcICQoL",
+      "api_path": "/app/v1/data/get_fitness_data_by_time",
+      "payload": {
+        "start_time": 1936713600,
+        "end_time": 1936799999,
+        "key": "steps"
+      },
+      "plain_json": "{\"start_time\":1936713600,\"end_time\":1936799999,\"key\":\"steps\"}",
+      "signed_nonce_b64": "BnA5nJlvDNLLTLWJ96bOWZfP2iGEy+Oyr2T8MB9qQ0s=",
+      "plain_hash": "qaz+C9A897EzO7oGn+zbH6IOwjY=",
+      "encrypted_data_b64": "BQbQCLKgSuzt2pxIP6KTxCxIRtKC4OgdENOKO6Tzny1wQOvjxTt+d8qPzz7ZiQMUfU9wxM4z9itDsQyAyg==",
+      "encrypted_rc4_hash_b64": "D0XZV5Drf4ughLRXUq/NunFVC4H54JFiS5u2aA==",
+      "signature": "N6s5N13bJhFW0ro2b9qanqma5Zc=",
+      "encrypted_response_b64": "BQbAE7e3HImpn9NfeOvXkWtcS5iTsrlZXa6DPLPYyX5GeOX7nGM+HpDZhGLCiklXellsm4k=",
+      "decrypted_response_json": "{\"code\":0,\"result\":{\"data_list\":[],\"has_more\":false}}"
+    },
+    {
+      "name": "sport_unicode_nested",
+      "method": "POST",
+      "ssecurity_b64": "ICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj8=",
+      "nonce_b64": "DA0ODxAREhMUFRYX",
+      "api_path": "/app/v1/data/get_sport_records_by_time",
+      "payload": {
+        "start_time": 1936713600,
+        "end_time": 1936799999,
+        "limit": 50,
+        "next_key": "\u5408\u6210\u5206\u9875",
+        "fixture": {
+          "labels": [
+            "\u6d4b\u8bd5",
+            {
+              "text": "\u9a91\u884c"
+            }
+          ]
+        }
+      },
+      "plain_json": "{\"start_time\":1936713600,\"end_time\":1936799999,\"limit\":50,\"next_key\":\"\\u5408\\u6210\\u5206\\u9875\",\"fixture\":{\"labels\":[\"\\u6d4b\\u8bd5\",{\"text\":\"\\u9a91\\u884c\"}]}}",
+      "signed_nonce_b64": "I/lRPW2NX5fvIy1nQcwhWnta6+wiqmVRykUqaEeZUc0=",
+      "plain_hash": "niUHv8pRM8Wapi1XWjAxxe4T7hU=",
+      "encrypted_data_b64": "WrsX/RVqQ9d1C6mFSB7iFU+uqC+53nYPMX0RVFsdWdMtdoBEpxv2h2mlcR9JTT1NyebRALYcXvRRyQoZYGxUPui/YTMXUMGneflbb/wCfKMHTsocIM/Toj1YxdsKgnW1Iw+NTDML9VX30PkzeJ89sKkrD+MmHSPP2wLejOB814nNQlVxn5pdXrlhEyBXqmexRQqzDiTEb8OqEuli9OY=",
+      "encrypted_rc4_hash_b64": "T/AxwQIgR9pMWpOBGk3idCvy3mbyjXJrKjchBw==",
+      "signature": "RCmDP0ojWBRft2xVG2iCflW+Fc0=",
+      "encrypted_response_b64": "WrsH5hB9FbIxTuaSD1emQAi6pWWomzZQbysrSFohQsgkYIBEzX/pkzb9O3kdG2MKh7XaCK5NAe1Dg0EPcWFSBKHgOk1YRPzgfZEeYZITLM1DS6IKcaGWoQQUyMFAyg==",
+      "decrypted_response_json": "{\"code\":0,\"result\":{\"sport_records\":[],\"has_more\":false,\"fixture\":\"\\u6a21\\u62df\\u54cd\\u5e94\"}}"
+    }
+  ],
+  "login_payload_fixtures": [
+    {
+      "name": "refresh",
+      "raw_response": "&&&START&&&{\"code\":0,\"userId\":\"<PLACEHOLDER>\",\"passToken\":\"SYNTHETIC_REFRESHED_PASS_TOKEN_ONLY\",\"ssecurity\":\"AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=\",\"location\":\"https://account.xiaomi.com/fixture/miothealth\"}",
+      "expected_outcome": "persist_refreshed_pass_token"
+    },
+    {
+      "name": "identity_verification",
+      "raw_response": "&&&START&&&{\"notificationUrl\":\"https://account.xiaomi.com/fe/service/identity/authStart?fixture=synthetic\"}",
+      "expected_outcome": "verification_required"
+    }
+  ],
+  "normalize_fixtures": [
+    {
+      "name": "deduplicate_steps_across_pages_and_parse_both_value_shapes",
+      "steps_pages": [
+        {
+          "data_list": [
+            {
+              "key": "steps",
+              "sid": "synthetic-steps-source",
+              "time": 1936742400,
+              "zone_offset": 28800,
+              "zone_name": "Asia/Shanghai",
+              "value": {
+                "steps": 70,
+                "distance": 41,
+                "calories": 3
+              }
+            }
+          ],
+          "has_more": true,
+          "next_key": "synthetic-page-2"
+        },
+        {
+          "data_list": [
+            {
+              "key": "steps",
+              "sid": "synthetic-steps-source",
+              "time": 1936742400,
+              "zone_offset": 28800,
+              "zone_name": "Asia/Shanghai",
+              "value": "{\"steps\":70,\"distance\":41,\"calories\":3}"
+            },
+            {
+              "key": "steps",
+              "sid": "synthetic-steps-source",
+              "time": 1936746000,
+              "zone_offset": 28800,
+              "zone_name": "Asia/Shanghai",
+              "value": "{\"steps\":90,\"distance\":55,\"calories\":4}"
+            }
+          ],
+          "has_more": false
+        }
+      ],
+      "calories_records": [],
+      "expected_day": {
+        "date": "2031-05-17",
+        "steps": 160,
+        "distance_m": 96,
+        "active_kcal": 7,
+        "active_kcal_source": "steps"
+      }
+    },
+    {
+      "name": "explicit_calories_replace_steps_calories",
+      "steps_pages": [
+        {
+          "data_list": [
+            {
+              "key": "steps",
+              "sid": "synthetic-steps-source",
+              "time": 1936742400,
+              "zone_offset": 28800,
+              "zone_name": "Asia/Shanghai",
+              "value": {
+                "steps": 70,
+                "distance": 41,
+                "calories": 3
+              }
+            },
+            {
+              "key": "steps",
+              "sid": "synthetic-steps-source",
+              "time": 1936746000,
+              "zone_offset": 28800,
+              "zone_name": "Asia/Shanghai",
+              "value": "{\"steps\":90,\"distance\":55,\"calories\":4}"
+            }
+          ],
+          "has_more": false
+        }
+      ],
+      "calories_records": [
+        {
+          "key": "calories",
+          "sid": "synthetic-calories-source",
+          "time": 1936746000,
+          "zone_offset": 28800,
+          "zone_name": "Asia/Shanghai",
+          "value": {
+            "calories": 11
+          }
+        }
+      ],
+      "expected_day": {
+        "date": "2031-05-17",
+        "steps": 160,
+        "distance_m": 96,
+        "active_kcal": 11,
+        "active_kcal_source": "calories"
+      }
+    },
+    {
+      "name": "sleep_four_stage_codes_with_real_fixture_boundaries",
+      "sleep_records": [
+        {
+          "key": "sleep",
+          "sid": "synthetic-sleep-source",
+          "time": 1936719900,
+          "zone_offset": 28800,
+          "zone_name": "Asia/Shanghai",
+          "value": {
+            "bedtime": 1936717200,
+            "wake_up_time": 1936719900,
+            "duration": 40,
+            "sleep_awake_duration": 5,
+            "bed_duration": 3000,
+            "items": [
+              {
+                "state": 2,
+                "start_time": 1936717200,
+                "end_time": 1936718100
+              },
+              {
+                "state": 3,
+                "start_time": 1936718100,
+                "end_time": 1936719000
+              },
+              {
+                "state": 4,
+                "start_time": 1936719000,
+                "end_time": 1936719600
+              },
+              {
+                "state": 5,
+                "start_time": 1936719600,
+                "end_time": 1936719900
+              }
+            ]
+          }
+        }
+      ],
+      "expected_session": {
+        "start_time": 1936717200,
+        "end_time": 1936719900,
+        "session_minutes": 45,
+        "asleep_minutes": 40,
+        "awake_minutes": 5,
+        "in_bed_minutes": 50,
+        "stages": [
+          {
+            "start_time": 1936717200,
+            "end_time": 1936718100,
+            "stage": "deep"
+          },
+          {
+            "start_time": 1936718100,
+            "end_time": 1936719000,
+            "stage": "light"
+          },
+          {
+            "start_time": 1936719000,
+            "end_time": 1936719600,
+            "stage": "rem"
+          },
+          {
+            "start_time": 1936719600,
+            "end_time": 1936719900,
+            "stage": "awake"
+          }
+        ]
+      }
+    }
+  ]
+}
