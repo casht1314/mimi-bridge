@@ -32,10 +32,34 @@
 
 ### 使用步骤
 
-1. 前往 [Releases](https://github.com/casht1314/mimi-bridge/releases/latest) 下载并安装应用，点击 **「小米官方网页登录（支持扫码/短信）」** 完成登录。**如果网页登录时页面无内容或显示空白，点一下顶部的「桌面版/扫码」即可正常显示**（如需二维码扫码也可点击该按钮）；亦支持在折叠区「高级：手动输入凭证」中填写。
-2. 点击 **「申请权限」**，在系统 Health Connect 页面授予需要同步的指标写入权限（应用仅拉取并写入已授权的子集）。
+**操作流程**：`① 点击「小米官方网页登录」` ➔ `② 切换「桌面版/扫码」并用米家 App 扫码` ➔ `③ 返回主页「申请权限」允许写入` ➔ `④ 点击「立即同步」并设置后台周期`
+
+<table>
+  <tr>
+    <td align="center"><b>① 主页入口</b></td>
+    <td align="center"></td>
+    <td align="center"><b>② 桌面版扫码登录</b></td>
+    <td align="center"></td>
+    <td align="center"><b>③ 授予 Health Connect 权限</b></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/images/step1-home.jpg" width="220" alt="Mimi Bridge 主页" /></td>
+    <td align="center"><h1>➔</h1></td>
+    <td align="center"><img src="docs/images/step2-qr-login.jpg" width="220" alt="小米官方网页扫码登录" /></td>
+    <td align="center"><h1>➔</h1></td>
+    <td align="center"><img src="docs/images/step3-permissions.jpg" width="220" alt="Health Connect 应用访问权限" /></td>
+  </tr>
+</table>
+
+1. 前往 [Releases](https://github.com/casht1314/mimi-bridge/releases/latest) 下载并安装应用，点击 **「小米官方网页登录（支持扫码/短信）」** 完成登录（亦支持在折叠区「高级：手动输入凭证」中填写）。
+2. 点击 **「申请权限」**，在系统 Health Connect 页面勾选「全部允许」或按需授予指标写入权限（应用仅拉取并写入已授权的子集）。
 3. 点击 **「立即同步」** 完成首次回看（默认回看最近 7 天，后续从水位重叠回看 2 天接收补传与修订）。
 4. 按需选择后台同步周期，并在国产 ROM（如 HyperOS / OriginOS / ColorOS / HarmonyOS 等）上点击 **「电池优化白名单」**，将应用设为允许后台运行与自启动，以减少系统休眠对 WorkManager 周期调度的延迟。
+
+> **使用注意点**
+> - **扫码工具**：推荐使用 **米家 App** 扫码登录（**注意：不是「小米运动健康」App**；小米手机/平板也可通过「设置 > 小米账号」扫码）。
+> - **登录页空白处理**：如果打开网页登录时页面无内容或显示空白，点一下顶部的 **「桌面版/扫码」** 即可正常显示二维码登录页。
+> - **手动提取兜底**：扫码确认后若页面停留在空白页未自动返回，点击右上角 **「完成并提取」** 即可保存凭证并返回主页。
 
 ### 隐私声明
 
@@ -82,7 +106,10 @@ keyPassword=YOUR_KEY_PASSWORD
 **Mimi Bridge** is an open-source, fully on-device Android application that syncs personal health data from **Mi Fitness (Mainland China `cn` region)** directly into **Android Health Connect**.
 
 > **Download**: Get the latest signed APK from [GitHub Releases](https://github.com/casht1314/mimi-bridge/releases/latest).
-> **Login tip**: If the official WebView login page appears blank/empty, tap **"桌面版/扫码"** in the top bar to switch to desktop mode.
+> **Quick Flow**: `① Official WebView Login` ➔ `② Switch to "桌面版/扫码" & scan QR with Mi Home app` ➔ `③ Grant Health Connect Permissions` ➔ `④ Tap "立即同步" (Sync Now)`
+> **Important Notes**:
+> - For QR login, use the **Mi Home app (米家)** — **NOT** the Mi Fitness app (小米运动健康).
+> - If the WebView login page appears blank/empty, tap **"桌面版/扫码"** in the top bar to reload in desktop mode.
 
 ### Supported Metrics (10)
 
