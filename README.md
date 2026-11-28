@@ -1,12 +1,14 @@
 # Mimi Bridge
 
-[中文](#中文说明) | [English](#english)
+[中文](#中文说明) | [English](#english) | [下载最新版 APK (Releases)](https://github.com/casht1314/mimi-bridge/releases/latest)
 
 ---
 
 ## 中文说明
 
 **Mimi Bridge** 是一款开源、纯端侧运行的 Android 应用，用于将**小米运动健康（中国大陆区 `cn`）**云端个人健康数据同步至本机 **Android Health Connect**。适用于国行小米手表/手环等设备在无法直接写入 Health Connect 时的旁路云端同步场景。
+
+> **快速下载**：前往 [Releases 页面](https://github.com/casht1314/mimi-bridge/releases/latest) 下载已签名的最新版 `mimi-bridge-v0.1.0.apk`（支持 Android 9.0 及以上）。
 
 ### 支持的 10 项指标
 
@@ -30,7 +32,7 @@
 
 ### 使用步骤
 
-1. 安装应用后，点击 **「小米官方网页登录（支持扫码/短信）」**（如需扫码可点顶部 **「桌面版/扫码」**）完成登录；也支持在折叠区「高级：手动输入凭证」中填写。
+1. 前往 [Releases](https://github.com/casht1314/mimi-bridge/releases/latest) 下载并安装应用，点击 **「小米官方网页登录（支持扫码/短信）」** 完成登录。**如果网页登录时页面无内容或显示空白，点一下顶部的「桌面版/扫码」即可正常显示**（如需二维码扫码也可点击该按钮）；亦支持在折叠区「高级：手动输入凭证」中填写。
 2. 点击 **「申请权限」**，在系统 Health Connect 页面授予需要同步的指标写入权限（应用仅拉取并写入已授权的子集）。
 3. 点击 **「立即同步」** 完成首次回看（默认回看最近 7 天，后续从水位重叠回看 2 天接收补传与修订）。
 4. 按需选择后台同步周期，并在国产 ROM（如 HyperOS / OriginOS / ColorOS / HarmonyOS 等）上点击 **「电池优化白名单」**，将应用设为允许后台运行与自启动，以减少系统休眠对 WorkManager 周期调度的延迟。
@@ -78,6 +80,9 @@ keyPassword=YOUR_KEY_PASSWORD
 ## English
 
 **Mimi Bridge** is an open-source, fully on-device Android application that syncs personal health data from **Mi Fitness (Mainland China `cn` region)** directly into **Android Health Connect**.
+
+> **Download**: Get the latest signed APK from [GitHub Releases](https://github.com/casht1314/mimi-bridge/releases/latest).
+> **Login tip**: If the official WebView login page appears blank/empty, tap **"桌面版/扫码"** in the top bar to switch to desktop mode.
 
 ### Supported Metrics (10)
 
