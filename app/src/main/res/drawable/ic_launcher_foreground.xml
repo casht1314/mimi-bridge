@@ -4,26 +4,34 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- 抽象桥拱：象征数据桥接 -->
+    <!-- 极简 Google 风格四色小写 m / 双孔拱桥 -->
+    <!-- 左侧桥墩（Google 蓝） -->
     <path
         android:fillColor="#00000000"
-        android:pathData="M26,68 C26,44 82,44 82,68"
-        android:strokeWidth="6"
-        android:strokeColor="#F0FDFA"
+        android:pathData="M32,67 L32,52"
+        android:strokeWidth="8.2"
+        android:strokeColor="#4285F4"
         android:strokeLineCap="round" />
-    <!-- 桥面基线 -->
+    <!-- 左侧圆拱（Google 红） -->
     <path
         android:fillColor="#00000000"
-        android:pathData="M24,68 L84,68"
-        android:strokeWidth="4"
-        android:strokeColor="#99F6E4"
+        android:pathData="M32,52 A11,11 0 0,1 54,52"
+        android:strokeWidth="8.2"
+        android:strokeColor="#EA4335"
         android:strokeLineCap="round" />
-    <!-- 中央脉搏折线 -->
+    <!-- 中央桥墩（Google 黄） -->
     <path
         android:fillColor="#00000000"
-        android:pathData="M34,54 L45,54 L50,42 L57,62 L63,50 L68,54 L74,54"
-        android:strokeWidth="4.5"
-        android:strokeColor="#FFFFFF"
+        android:pathData="M54,52 L54,67"
+        android:strokeWidth="8.2"
+        android:strokeColor="#FBBC04"
+        android:strokeLineCap="round" />
+    <!-- 右侧圆拱与桥墩（Google 绿） -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,52 A11,11 0 0,1 76,52 L76,67"
+        android:strokeWidth="8.2"
+        android:strokeColor="#34A853"
         android:strokeLineCap="round"
         android:strokeLineJoin="round" />
 </vector>

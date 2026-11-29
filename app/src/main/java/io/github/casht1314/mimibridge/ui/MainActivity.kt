@@ -170,7 +170,7 @@ private fun MimiBridgeScreen() {
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = "Mimi Bridge",
+                    text = "mimi bridge",
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold
                 )
